@@ -10,7 +10,9 @@ import {
   Sparkles,
   FolderOpen,
   ArrowLeft,
+  ArrowUp,
 } from 'lucide-react';
+
 
 // ==========================================
 // 1. CUSTOMIZE YOUR STUDIO BRANDING HERE
@@ -364,37 +366,62 @@ export default function WeddingGalleryPage() {
         )}
 
         {!loading && !error && !showCategoryCards && visiblePhotos.length > 0 && (
-          <div className="masonry-grid">
-            {visiblePhotos.map((photo, index) => (
-              <div
-                key={photo.id}
-                className="photo-card"
-                onClick={() => setSelectedIndex(index)}
-              >
-                <div className="photo-inner">
-                  <img
-                    src={photo.gridSrc}
-                    alt={photo.name}
-                    loading="lazy"
-                    className="photo-img"
-                  />
+          <>
+            <div className="masonry-grid">
+              {visiblePhotos.map((photo, index) => (
+                <div
+                  key={photo.id}
+                  className="photo-card"
+                  onClick={() => setSelectedIndex(index)}
+                >
+                  <div className="photo-inner">
+                    <img
+                      src={photo.gridSrc}
+                      alt={photo.name}
+                      loading="lazy"
+                      className="photo-img"
+                    />
 
-                  <div className="photo-overlay">
-                    <span className="photo-name">{photo.name}</span>
-                    <a
-                      href={photo.downloadUrl}
-                      onClick={(e) => e.stopPropagation()}
-                      className="download-circle"
-                      title="Download Original High-Res"
-                    >
-                      <Download size={16} />
-                    </a>
+                    <div className="photo-overlay">
+                      <span className="photo-name">{photo.name}</span>
+                      <a
+                        href={photo.downloadUrl}
+                        onClick={(e) => e.stopPropagation()}
+                        className="download-circle"
+                        title="Download Original High-Res"
+                      >
+                        <Download size={16} />
+                      </a>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+
+            {/* Bottom Navigation Bar at the End of the Photos */}
+            <div className="bottom-nav-bar">
+              <button
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                className="back-to-top-btn"
+              >
+                <ArrowUp size={14} />
+                <span>Back to Top</span>
+              </button>
+
+              <button
+                onClick={() => {
+                  goBackToAll();
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="back-to-all-btn"
+              >
+                <ArrowLeft size={14} />
+                <span>Back to All Ceremonies</span>
+              </button>
+            </div>
+          </>
         )}
+
       </main>
 
       {/* Footer */}
