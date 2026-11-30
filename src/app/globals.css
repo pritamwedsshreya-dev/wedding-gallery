@@ -677,3 +677,41 @@ body {
     margin-right: auto !important;
   }
 }
+
+/* Bottom Navigation Bar (Back to Top + Back to All Ceremonies) */
+.bottom-nav-bar {
+  margin-top: 44px;
+  padding: 20px;
+  background: #F3EDE0;
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.back-to-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: #991B1B;
+  color: #FAF7F0;
+  border: 1px solid #991B1B;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(153, 27, 27, 0.22);
+  transition: all 0.2s ease;
+}
+
+.back-to-top-btn:hover {
+  background: #D97706;
+  border-color: #D97706;
+  transform: translateY(-2px);
+}
