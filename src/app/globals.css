@@ -627,3 +627,37 @@ body {
   font-weight: 500;
   color: #881313;
 }
+
+/* Force Ceremony Cards Dead-Center on All Screens */
+.gallery-main {
+  max-width: 1280px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 28px 16px 72px;
+}
+
+.category-cards-grid {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center !important;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.category-card {
+  width: 260px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+  .category-card {
+    width: 92% !important;
+    max-width: 340px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
