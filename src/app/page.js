@@ -9,22 +9,23 @@ import {
   ExternalLink,
   Sparkles,
   FolderOpen,
+  Heart,
 } from 'lucide-react';
 
 // ==========================================
 // 1. CUSTOMIZE YOUR STUDIO BRANDING HERE
 // ==========================================
 const STUDIO_BRANDING = {
-  studioName: 'AURELIA STUDIO',
-  tagline: 'Fine Art Wedding Stories',
-  // Paste a direct image URL for your logo (PNG/SVG), or leave empty "" to use the built-in emblem
+  studioName: 'CHITRA BITAN',
+  tagline: 'Fine Art Bengali Wedding Stories',
+  // Paste a direct image URL for your logo, or leave empty "" for the Alta & Gold emblem
   logoUrl: '',
   websiteUrl: 'https://yourwebsite.com',
   instagramHandle: '@yourstudio',
-  defaultEventTitle: 'Ananya & Kabir — Subho Bibaho',
+  defaultEventTitle: 'PRITAM AND SHREYA',
+  defaultEventSubtitle: 'Subho Bibaho • Kolkata',
   defaultEventDate: 'November 2026',
-  // Preferred display order for sub-folders (any extra folders appear right after)
-  preferredFolderOrder: ['Haldi', 'Wedding Night', 'Bidai', 'Reception'],
+  preferredFolderOrder: ['Pre Wedding', 'Pre Wdding', 'Haldi', 'Wedding Night', 'Bidai', 'Reception'],
 };
 
 export default function WeddingGalleryPage() {
@@ -65,11 +66,9 @@ export default function WeddingGalleryPage() {
 
     async function loadGallery() {
       try {
-        // 1. Check for sub-folders (e.g., Haldi, Wedding Night, Bidai, Reception)
         const folderQuery = `'${rootFolderId}' in parents and mimeType = 'application/vnd.google-apps.folder' and trashed = false`;
         const rawFolders = await fetchDriveItems(folderQuery);
 
-        // Sort sub-folders according to preferred order
         const sortedFolders = [...rawFolders].sort((a, b) => {
           const idxA = STUDIO_BRANDING.preferredFolderOrder.findIndex(
             (name) => name.toLowerCase() === a.name.toLowerCase()
@@ -85,11 +84,7 @@ export default function WeddingGalleryPage() {
 
         setSubFolders(sortedFolders);
 
-        // 2. Fetch images from root folder + all sub-folders
-        const foldersToScan = [
-          { id: rootFolderId, name: 'Highlights' },
-          ...sortedFolders,
-        ];
+        const foldersToScan = [{ id: rootFolderId, name: 'Highlights' }, ...sortedFolders];
 
         const imageBatches = await Promise.all(
           foldersToScan.map(async (folder) => {
@@ -118,13 +113,11 @@ export default function WeddingGalleryPage() {
     loadGallery();
   }, []);
 
-  // Filter photos based on selected sub-folder tab
   const visiblePhotos = useMemo(() => {
     if (activeTab === 'ALL') return photos;
     return photos.filter((photo) => photo.folderId === activeTab);
   }, [photos, activeTab]);
 
-  // Keyboard navigation for Lightbox
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (selectedIndex === null) return;
@@ -140,14 +133,17 @@ export default function WeddingGalleryPage() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedIndex, visiblePhotos.length]);
 
+  const coverPhoto = photos[0]?.fullViewSrc;
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F0] text-[#1F1A17]">
-      {/* Traditional Alta Red & Mustard Top Border Trim */}
-      <div className="h-1.5 w-full bg-gradient-to-r from-[#881313] via-[#D97706] to-[#B91C1C]" />
+      {/* Bengali Tant Saree "Alta-Par" Top Border */}
+      <div className="h-2 w-full bg-[#991B1B]" />
+      <div className="h-1 w-full bg-[#D97706]" />
 
-      {/* Branded Studio Header */}
-      <header className="border-b border-[#B91C1C]/15 bg-[#FAF7F0]/95 backdrop-blur-md sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      {/* Sleek Glass Header */}
+      <header className="sticky top-0 z-30 bg-[#FAF7F0]/90 backdrop-blur-md border-b border-[#D97706]/25">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
           <a
             href={STUDIO_BRANDING.websiteUrl}
             target="_blank"
@@ -161,8 +157,7 @@ export default function WeddingGalleryPage() {
                 className="h-11 w-auto object-contain"
               />
             ) : (
-              /* Custom Alta Red & Mustard Studio Emblem */
-              <div className="w-11 h-11 rounded-full bg-[#B91C1C] border-2 border-[#D97706] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+              <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#B91C1C] to-[#7F1D1D] border-2 border-[#D97706] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
                 <span
                   className="text-[#FAF7F0] text-lg font-semibold tracking-wider"
                   style={{ fontFamily: 'var(--font-serif)' }}
@@ -173,159 +168,182 @@ export default function WeddingGalleryPage() {
             )}
 
             <div>
-              <span className="block text-sm sm:text-base font-semibold tracking-[0.22em] text-[#881313]">
+              <span className="block text-sm sm:text-base font-bold tracking-[0.24em] text-[#881313]">
                 {STUDIO_BRANDING.studioName}
               </span>
-              <span className="block text-[10px] tracking-[0.18em] uppercase text-[#B45309] font-medium">
+              <span className="block text-[10px] tracking-[0.2em] uppercase text-[#B45309] font-medium">
                 {STUDIO_BRANDING.tagline}
               </span>
             </div>
           </a>
 
-          <div className="flex items-center gap-2 text-xs font-medium text-[#881313] bg-[#FEF3C7] border border-[#D97706]/40 px-3.5 py-1.5 rounded-full">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#881313] bg-[#FEF3C7] border border-[#D97706]/50 px-4 py-1.5 rounded-full shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
-            <span>{visiblePhotos.length} Photos</span>
+            <span>{visiblePhotos.length} High-Res Photos</span>
           </div>
         </div>
       </header>
 
-      {/* Hero Cover Section */}
-      <section className="relative py-14 md:py-20 px-6 text-center max-w-4xl mx-auto">
-        {/* Decorative Mustard & Alta Divider Motif */}
-        <div className="flex items-center justify-center gap-3 mb-4">
-          <span className="h-[1px] w-10 bg-[#D97706]" />
-          <span className="w-2.5 h-2.5 rotate-45 bg-[#B91C1C] border border-[#D97706]" />
-          <span className="text-xs uppercase tracking-[0.28em] font-semibold text-[#B45309]">
-            {STUDIO_BRANDING.defaultEventDate}
-          </span>
-          <span className="w-2.5 h-2.5 rotate-45 bg-[#B91C1C] border border-[#D97706]" />
-          <span className="h-[1px] w-10 bg-[#D97706]" />
-        </div>
-
-        <h1
-          className="text-4xl md:text-6xl font-medium text-[#881313] tracking-tight mb-4"
-          style={{ fontFamily: 'var(--font-serif)' }}
-        >
-          {galleryTitle}
-        </h1>
-
-        <p className="text-sm text-[#574940] max-w-lg mx-auto leading-relaxed">
-          Browse moments by ceremony below. Tap any photograph to view full screen, or
-          download original high-resolution prints directly to your device.
-        </p>
-
-        {/* Sub-Folder Ceremony Tabs (Haldi, Wedding Night, Bidai, Reception, etc.) */}
-        {!loading && !error && subFolders.length > 0 && (
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5">
-            <button
-              onClick={() => {
-                setActiveTab('ALL');
-                setSelectedIndex(null);
-              }}
-              className={`px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold transition-all border ${
-                activeTab === 'ALL'
-                  ? 'bg-[#B91C1C] text-[#FAF7F0] border-[#B91C1C] shadow-md shadow-[#B91C1C]/20'
-                  : 'bg-[#F3EDE0] text-[#574940] border-[#D97706]/30 hover:border-[#B91C1C] hover:text-[#B91C1C]'
-              }`}
-            >
-              All Moments ({photos.length})
-            </button>
-
-            {subFolders.map((folder) => {
-              const count = photos.filter((p) => p.folderId === folder.id).length;
-              const isSelected = activeTab === folder.id;
-              return (
-                <button
-                  key={folder.id}
-                  onClick={() => {
-                    setActiveTab(folder.id);
-                    setSelectedIndex(null);
-                  }}
-                  className={`px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold transition-all border inline-flex items-center gap-2 ${
-                    isSelected
-                      ? 'bg-[#B91C1C] text-[#FAF7F0] border-[#B91C1C] shadow-md shadow-[#B91C1C]/20'
-                      : 'bg-[#F3EDE0] text-[#574940] border-[#D97706]/30 hover:border-[#B91C1C] hover:text-[#B91C1C]'
-                  }`}
-                >
-                  <span>{folder.name}</span>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-full ${
-                      isSelected
-                        ? 'bg-[#D97706] text-white'
-                        : 'bg-[#FAF7F0] text-[#881313]'
-                    }`}
-                  >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
+      {/* Editorial Hero Showcase */}
+      <section className="relative overflow-hidden border-b border-[#D97706]/25">
+        {/* Soft Cover Image Backdrop */}
+        {coverPhoto && (
+          <div className="absolute inset-0 z-0">
+            <img
+              src={coverPhoto}
+              alt="Wedding Cover"
+              className="w-full h-full object-cover object-center opacity-20 scale-105 blur-[2px]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#FAF7F0]/70 via-[#FAF7F0]/85 to-[#FAF7F0]" />
           </div>
         )}
+
+        <div className="relative z-10 max-w-4xl mx-auto px-6 pt-14 pb-12 md:pt-20 md:pb-16 text-center">
+          {/* Bengali Alpona Diamond Divider */}
+          <div className="flex items-center justify-center gap-3 mb-5">
+            <span className="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#D97706]" />
+            <span className="w-2.5 h-2.5 rotate-45 bg-[#B91C1C] ring-2 ring-[#D97706]/50" />
+            <span className="text-xs uppercase tracking-[0.3em] font-semibold text-[#B45309]">
+              {STUDIO_BRANDING.defaultEventDate}
+            </span>
+            <span className="w-2.5 h-2.5 rotate-45 bg-[#B91C1C] ring-2 ring-[#D97706]/50" />
+            <span className="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#D97706]" />
+          </div>
+
+          <h1
+            className="text-5xl md:text-7xl font-medium text-[#881313] tracking-tight mb-3"
+            style={{ fontFamily: 'var(--font-serif)' }}
+          >
+            {galleryTitle}
+          </h1>
+
+          <p
+            className="text-lg md:text-xl italic text-[#B45309] mb-5"
+            style={{ fontFamily: 'var(--font-serif)' }}
+          >
+            {STUDIO_BRANDING.defaultEventSubtitle}
+          </p>
+
+          <p className="text-xs sm:text-sm text-[#574940] max-w-md mx-auto leading-relaxed">
+            Select a ceremony below to explore memories. Click any photo for full screen or
+            download the original print-ready file.
+          </p>
+
+          {/* Sleek Ceremony Navigation Pills */}
+          {!loading && !error && subFolders.length > 0 && (
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5">
+              <button
+                onClick={() => {
+                  setActiveTab('ALL');
+                  setSelectedIndex(null);
+                }}
+                className={`px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold transition-all duration-200 border ${
+                  activeTab === 'ALL'
+                    ? 'bg-[#991B1B] text-[#FAF7F0] border-[#991B1B] shadow-lg shadow-[#991B1B]/25 scale-[1.02]'
+                    : 'bg-white/80 text-[#574940] border-[#D97706]/35 hover:border-[#991B1B] hover:text-[#991B1B]'
+                }`}
+              >
+                All Moments ({photos.length})
+              </button>
+
+              {subFolders.map((folder) => {
+                const count = photos.filter((p) => p.folderId === folder.id).length;
+                const isSelected = activeTab === folder.id;
+                return (
+                  <button
+                    key={folder.id}
+                    onClick={() => {
+                      setActiveTab(folder.id);
+                      setSelectedIndex(null);
+                    }}
+                    className={`px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold transition-all duration-200 border inline-flex items-center gap-2 ${
+                      isSelected
+                        ? 'bg-[#991B1B] text-[#FAF7F0] border-[#991B1B] shadow-lg shadow-[#991B1B]/25 scale-[1.02]'
+                        : 'bg-white/80 text-[#574940] border-[#D97706]/35 hover:border-[#991B1B] hover:text-[#991B1B]'
+                    }`}
+                  >
+                    <span>{folder.name}</span>
+                    <span
+                      className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                        isSelected
+                          ? 'bg-[#D97706] text-white'
+                          : 'bg-[#FEF3C7] text-[#881313]'
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </section>
 
-      {/* Main Gallery Grid */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pb-20">
+      {/* Main Masonry Gallery Grid */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-12">
         {loading && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
             {[...Array(6)].map((_, i) => (
               <div
                 key={i}
-                className="aspect-[4/5] bg-[#EFE7D6] animate-pulse rounded-md border border-[#D97706]/20"
+                className="aspect-[4/5] bg-[#EFE7D6] animate-pulse rounded-xl border border-[#D97706]/20"
               />
             ))}
           </div>
         )}
 
         {error && (
-          <div className="text-center py-16 px-6 bg-[#FEF2F2] border border-[#B91C1C]/30 rounded-lg max-w-lg mx-auto">
+          <div className="text-center py-16 px-6 bg-[#FEF2F2] border border-[#B91C1C]/30 rounded-xl max-w-lg mx-auto">
             <p className="text-sm font-semibold text-[#881313] mb-1">Unable to load gallery</p>
             <p className="text-xs text-[#991B1B]">{error}</p>
           </div>
         )}
 
         {!loading && !error && visiblePhotos.length === 0 && (
-          <div className="text-center py-16 px-6 bg-[#F3EDE0] border border-[#D97706]/30 rounded-lg max-w-md mx-auto">
+          <div className="text-center py-16 px-6 bg-[#F3EDE0] border border-[#D97706]/30 rounded-xl max-w-md mx-auto">
             <FolderOpen className="w-8 h-8 text-[#D97706] mx-auto mb-2" />
-            <p className="text-sm font-medium text-[#881313]">No photos in this folder yet</p>
+            <p className="text-sm font-medium text-[#881313]">No photos in this ceremony folder yet</p>
           </div>
         )}
 
         {!loading && !error && visiblePhotos.length > 0 && (
-          <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
+          <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
             {visiblePhotos.map((photo, index) => (
               <div
                 key={photo.id}
-                className="relative group break-inside-avoid overflow-hidden rounded-md bg-[#F3EDE0] border border-[#D97706]/25 shadow-sm hover:shadow-xl hover:border-[#B91C1C]/50 transition-all duration-300 cursor-pointer"
+                className="relative group break-inside-avoid overflow-hidden rounded-xl bg-white p-2 border border-[#D97706]/30 shadow-sm hover:shadow-2xl hover:border-[#991B1B]/60 transition-all duration-300 cursor-pointer"
                 onClick={() => setSelectedIndex(index)}
               >
-                <img
-                  src={photo.gridSrc}
-                  alt={photo.name}
-                  loading="lazy"
-                  className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
+                <div className="relative overflow-hidden rounded-lg">
+                  <img
+                    src={photo.gridSrc}
+                    alt={photo.name}
+                    loading="lazy"
+                    className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  />
 
-                {/* Sub-folder Ceremony Tag (visible on All Moments view) */}
-                {activeTab === 'ALL' && photo.folderName !== 'Highlights' && (
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#FAF7F0]/90 text-[#881313] border border-[#D97706]/40 backdrop-blur-sm">
-                    {photo.folderName}
-                  </span>
-                )}
+                  {/* Ceremony Pill Badge */}
+                  {activeTab === 'ALL' && photo.folderName !== 'Highlights' && (
+                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#FAF7F0]/95 text-[#881313] border border-[#D97706]/50 shadow-sm">
+                      {photo.folderName}
+                    </span>
+                  )}
 
-                {/* Hover Overlay with Alta Red & Mustard Download Button */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#2A0808]/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4">
-                  <span className="text-[#FAF7F0] text-xs truncate max-w-[70%] font-medium">
-                    {photo.name}
-                  </span>
-                  <a
-                    href={photo.downloadUrl}
-                    onClick={(e) => e.stopPropagation()}
-                    className="p-2.5 bg-[#D97706] hover:bg-[#B91C1C] text-white rounded-full shadow-lg transition-colors"
-                    title="Download Original High-Res"
-                  >
-                    <Download className="w-4 h-4" />
-                  </a>
+                  {/* Sleek Hover Gradient & Download Button */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#2A0606]/80 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4">
+                    <span className="text-[#FAF7F0] text-xs truncate max-w-[70%] font-medium tracking-wide">
+                      {photo.name}
+                    </span>
+                    <a
+                      href={photo.downloadUrl}
+                      onClick={(e) => e.stopPropagation()}
+                      className="p-2.5 bg-[#D97706] hover:bg-[#991B1B] text-white rounded-full shadow-lg transition-transform hover:scale-110"
+                      title="Download Original High-Res"
+                    >
+                      <Download className="w-4 h-4" />
+                    </a>
+                  </div>
                 </div>
               </div>
             ))}
@@ -333,35 +351,43 @@ export default function WeddingGalleryPage() {
         )}
       </main>
 
-      {/* Branded Footer with Alta Red Trim */}
-      <footer className="border-t-2 border-[#B91C1C]/20 bg-[#F3EDE0] py-10 px-6 text-center text-xs text-[#574940] space-y-2.5">
-        <p className="tracking-[0.24em] uppercase font-semibold text-[#881313]">
-          {STUDIO_BRANDING.studioName}
-        </p>
-        <div className="flex items-center justify-center gap-4">
-          <a
-            href={STUDIO_BRANDING.websiteUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-[#B91C1C] font-medium inline-flex items-center gap-1"
-          >
-            Portfolio <ExternalLink className="w-3 h-3" />
-          </a>
-          <span className="text-[#D97706]">◆</span>
-          <span className="font-medium">{STUDIO_BRANDING.instagramHandle}</span>
+      {/* Branded Bengali Tant Footer */}
+      <footer className="bg-[#F3EDE0] border-t border-[#D97706]/30">
+        <div className="max-w-7xl mx-auto py-12 px-6 text-center space-y-3">
+          <div className="flex items-center justify-center gap-2 text-[#991B1B]">
+            <Heart className="w-3.5 h-3.5 fill-[#991B1B]" />
+            <span className="tracking-[0.26em] uppercase text-xs font-bold">
+              {STUDIO_BRANDING.studioName}
+            </span>
+            <Heart className="w-3.5 h-3.5 fill-[#991B1B]" />
+          </div>
+          <div className="flex items-center justify-center gap-4 text-xs text-[#574940]">
+            <a
+              href={STUDIO_BRANDING.websiteUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-[#991B1B] font-semibold inline-flex items-center gap-1"
+            >
+              Portfolio <ExternalLink className="w-3 h-3" />
+            </a>
+            <span className="text-[#D97706]">◆</span>
+            <span className="font-semibold">{STUDIO_BRANDING.instagramHandle}</span>
+          </div>
         </div>
+        <div className="h-1 w-full bg-[#D97706]" />
+        <div className="h-2 w-full bg-[#991B1B]" />
       </footer>
 
       {/* Fullscreen Lightbox Modal */}
       {selectedIndex !== null && visiblePhotos[selectedIndex] && (
-        <div className="fixed inset-0 z-50 bg-[#1A0505]/95 backdrop-blur-md flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#140303]/95 backdrop-blur-md flex items-center justify-center p-4">
           {/* Top Bar */}
           <div className="absolute top-0 inset-x-0 p-4 sm:p-6 flex items-center justify-between text-[#FAF7F0] z-10">
             <div className="flex items-center gap-3">
-              <span className="px-2.5 py-1 rounded bg-[#B91C1C] text-[10px] uppercase tracking-widest font-semibold">
+              <span className="px-3 py-1 rounded-full bg-[#991B1B] border border-[#D97706]/60 text-[10px] uppercase tracking-widest font-bold">
                 {visiblePhotos[selectedIndex].folderName}
               </span>
-              <span className="text-xs tracking-widest uppercase text-[#FDE68A]">
+              <span className="text-xs tracking-widest uppercase text-[#FDE68A] hidden sm:inline">
                 {selectedIndex + 1} / {visiblePhotos.length} — {visiblePhotos[selectedIndex].name}
               </span>
             </div>
@@ -369,7 +395,7 @@ export default function WeddingGalleryPage() {
             <div className="flex items-center gap-3">
               <a
                 href={visiblePhotos[selectedIndex].downloadUrl}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#D97706] hover:bg-[#B91C1C] text-white text-xs font-semibold rounded-full transition shadow-md"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#D97706] hover:bg-[#991B1B] text-white text-xs font-semibold rounded-full transition shadow-lg"
               >
                 <Download className="w-3.5 h-3.5" />
                 Download Original
@@ -390,7 +416,7 @@ export default function WeddingGalleryPage() {
                 (selectedIndex - 1 + visiblePhotos.length) % visiblePhotos.length
               )
             }
-            className="absolute left-3 sm:left-6 p-3 text-[#FAF7F0] bg-[#B91C1C]/70 hover:bg-[#B91C1C] rounded-full transition"
+            className="absolute left-3 sm:left-6 p-3 text-[#FAF7F0] bg-[#991B1B]/80 hover:bg-[#991B1B] border border-[#D97706]/40 rounded-full transition"
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
@@ -399,13 +425,13 @@ export default function WeddingGalleryPage() {
           <img
             src={visiblePhotos[selectedIndex].fullViewSrc}
             alt={visiblePhotos[selectedIndex].name}
-            className="max-h-[82vh] max-w-[90vw] object-contain select-none rounded-sm border border-[#D97706]/30"
+            className="max-h-[82vh] max-w-[90vw] object-contain select-none rounded-md border border-[#D97706]/40 shadow-2xl"
           />
 
           {/* Next Button */}
           <button
             onClick={() => setSelectedIndex((selectedIndex + 1) % visiblePhotos.length)}
-            className="absolute right-3 sm:right-6 p-3 text-[#FAF7F0] bg-[#B91C1C]/70 hover:bg-[#B91C1C] rounded-full transition"
+            className="absolute right-3 sm:right-6 p-3 text-[#FAF7F0] bg-[#991B1B]/80 hover:bg-[#991B1B] border border-[#D97706]/40 rounded-full transition"
           >
             <ChevronRight className="w-6 h-6" />
           </button>
