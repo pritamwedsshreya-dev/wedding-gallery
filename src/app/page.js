@@ -16,14 +16,14 @@ import {
 // ==========================================
 const STUDIO_BRANDING = {
   studioName: 'CHITRA BITAN',
-  tagline: 'Fine Art Bengali Wedding Stories',
+  tagline: 'Bengali Wedding Stories',
   // Paste a direct image URL for your logo, or leave empty "" for the Alta & Gold emblem
   logoUrl: '',
-  websiteUrl: 'https://yourwebsite.com',
+  websiteUrl: 'https://debabratamanna.pixieset.com',
   instagramHandle: '@chitrabitan',
-  defaultEventTitle: 'Ananya & Kabir',
+  defaultEventTitle: 'PRITAM AND SHREYA',
   defaultEventSubtitle: 'Subho Bibaho • Kolkata',
-  defaultEventDate: 'November 2026',
+  defaultEventDate: '26/11/2026',
   preferredFolderOrder: ['Pre Wedding', 'Pre Wdding', 'Haldi', 'Wedding Night', 'Bidai', 'Reception'],
 };
 
