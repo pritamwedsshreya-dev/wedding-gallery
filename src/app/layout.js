@@ -14,7 +14,7 @@ const sans = Plus_Jakarta_Sans({
 });
 
 export const metadata = {
-  title: 'Client Gallery | Your Studio Name',
+  title: 'PRITAM AND SHREYA | CHITRA BITAN',
   description: 'Private high-resolution wedding gallery',
 };
 
