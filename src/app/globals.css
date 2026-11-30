@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --taat-white: #FAF7F0;
+    --taat-cream: #F3EDE0;
+    --alta-red: #B91C1C;
+    --alta-deep: #881313;
+    --mustard-gold: #D97706;
+    --mustard-soft: #FDE68A;
+  }
+
+  body {
+    background-color: #FAF7F0;
+    color: #1F1A17;
+  }
+}
