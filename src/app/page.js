@@ -33,9 +33,9 @@ const STUDIO_BRANDING = {
     'pre wedding': '',
     'pre wdding': '',
     'haldi': '1hssZmYkl9RJzDhAbUaKLubHT1oj0Gc6I',
-    'wedding night': '',
+    'wedding night': '1p28hjc_MS5psXb1hO7EfuX0fQTa07I_U',
     'bidai': '14GngAzctC9CQN_AwRj1LaU4DqxWQG9IP',
-    'reception': '',
+    'reception': '1U_tyhgFFPFJ6gOQ2hjJrSmrJsD33_m_z',
   },
 };
 
