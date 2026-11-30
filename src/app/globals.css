@@ -200,13 +200,30 @@ body {
   line-height: 1.6;
 }
 
-/* Sub-folder Tabs */
+/* Centered Ceremony Tabs on Mobile & Desktop */
 .tabs-bar {
-  margin-top: 36px;
+  margin-top: 28px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
   gap: 10px;
+  width: 100%;
+}
+
+/* Centered Ceremony Cards Grid */
+.category-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
+  justify-content: center;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .category-cards-grid {
+    grid-template-columns: minmax(0, 340px);
+    justify-content: center;
+  }
 }
 
 .tab-btn {
