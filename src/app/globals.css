@@ -661,3 +661,19 @@ body {
     margin-right: auto !important;
   }
 }
+
+/* 4:5 Vertical Portrait Ratio for Ceremony Hero Cards */
+.category-card {
+  aspect-ratio: 4 / 5 !important;
+  max-height: none !important;
+  width: 240px;
+}
+
+@media (max-width: 600px) {
+  .category-card {
+    width: 82% !important;
+    max-width: 300px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
