@@ -9,6 +9,7 @@ import {
   ExternalLink,
   Sparkles,
   FolderOpen,
+  ArrowLeft,
 } from 'lucide-react';
 
 // ==========================================
@@ -16,16 +17,39 @@ import {
 // ==========================================
 const STUDIO_BRANDING = {
   studioName: 'CHITRA BITAN',
-  tagline: 'Bengali Wedding Stories',
-  // Paste a direct image URL for your logo, or leave empty "" for the Alta & Gold emblem
+  tagline: 'Fine Art Bengali Wedding Stories',
   logoUrl: '/logo red.png',
   websiteUrl: 'https://debabratamanna.pixieset.com',
   instagramHandle: '@chitrabitan',
-  defaultEventTitle: 'PRITAM AND SHREYA',
+  defaultEventTitle: 'Pritam & Shreya',
   defaultEventSubtitle: 'Subho Bibaho • Kolkata',
   defaultEventDate: '26/11/2026',
   preferredFolderOrder: ['Pre Wedding', 'Pre Wdding', 'Haldi', 'Wedding Night', 'Bidai', 'Reception'],
+
+  // Optional: Paste a Google Drive Photo File ID (or full image URL) for each
+  // ceremony card on "All Moments". Match your folder name (case-insensitive).
+  // Leave blank "" to automatically use the first photo in that folder.
+  categoryHeroPhotos: {
+    'pre wedding': '',
+    'pre wdding': '',
+    'haldi': '1hssZmYkl9RJzDhAbUaKLubHT1oj0Gc6I',
+    'wedding night': '',
+    'bidai': '14GngAzctC9CQN_AwRj1LaU4DqxWQG9IP',
+    'reception': '',
+  },
 };
+
+function resolveHeroImageUrl(customValue, fallbackPhoto) {
+  const trimmed = (customValue || '').trim();
+  if (!trimmed) {
+    return fallbackPhoto?.fullViewSrc || fallbackPhoto?.gridSrc || null;
+  }
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('/')) {
+    return trimmed;
+  }
+  // Treat any other string as a Google Drive File ID
+  return `https://drive.google.com/thumbnail?id=${trimmed}&sz=w1600`;
+}
 
 export default function WeddingGalleryPage() {
   const [photos, setPhotos] = useState([]);
@@ -112,6 +136,33 @@ export default function WeddingGalleryPage() {
     loadGallery();
   }, []);
 
+  const categoryCards = useMemo(() => {
+    const heroMap = Object.fromEntries(
+      Object.entries(STUDIO_BRANDING.categoryHeroPhotos || {}).map(([k, v]) => [
+        k.toLowerCase(),
+        v,
+      ])
+    );
+
+    return subFolders.map((folder) => {
+      const folderPhotos = photos.filter((p) => p.folderId === folder.id);
+      const customHero = heroMap[folder.name.toLowerCase()];
+      return {
+        id: folder.id,
+        name: folder.name,
+        count: folderPhotos.length,
+        coverSrc: resolveHeroImageUrl(customHero, folderPhotos[0]),
+      };
+    });
+  }, [subFolders, photos]);
+
+  const showCategoryCards = activeTab === 'ALL' && categoryCards.length > 0;
+
+  const activeFolderName = useMemo(() => {
+    if (activeTab === 'ALL') return 'All Moments';
+    return subFolders.find((f) => f.id === activeTab)?.name || 'Ceremony';
+  }, [activeTab, subFolders]);
+
   const visiblePhotos = useMemo(() => {
     if (activeTab === 'ALL') return photos;
     return photos.filter((photo) => photo.folderId === activeTab);
@@ -131,6 +182,11 @@ export default function WeddingGalleryPage() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedIndex, visiblePhotos.length]);
+
+  const goBackToAll = () => {
+    setActiveTab('ALL');
+    setSelectedIndex(null);
+  };
 
   const coverPhoto = photos[0]?.fullViewSrc;
 
@@ -169,7 +225,11 @@ export default function WeddingGalleryPage() {
 
           <div className="photo-count-pill">
             <Sparkles size={14} color="#D97706" />
-            <span>{visiblePhotos.length} High-Res Photos</span>
+            <span>
+              {showCategoryCards
+                ? `${categoryCards.length} Ceremonies • ${photos.length} Photos`
+                : `${visiblePhotos.length} High-Res Photos`}
+            </span>
           </div>
         </div>
       </header>
@@ -195,18 +255,16 @@ export default function WeddingGalleryPage() {
           <h1 className="couple-title">{galleryTitle}</h1>
           <p className="event-subtitle">{STUDIO_BRANDING.defaultEventSubtitle}</p>
           <p className="hero-desc">
-            Select a ceremony below to explore memories. Click any photo for full screen or
-            download the original print-ready file.
+            {showCategoryCards
+              ? 'Choose a ceremony card below to open its full gallery, or click any photo to view full screen and download.'
+              : 'Click any photo for full screen or download the original print-ready file.'}
           </p>
 
           {/* Ceremony Sub-Folder Tabs */}
           {!loading && !error && subFolders.length > 0 && (
             <div className="tabs-bar">
               <button
-                onClick={() => {
-                  setActiveTab('ALL');
-                  setSelectedIndex(null);
-                }}
+                onClick={goBackToAll}
                 className={`tab-btn ${activeTab === 'ALL' ? 'active' : ''}`}
               >
                 <span>All Moments</span>
@@ -242,14 +300,70 @@ export default function WeddingGalleryPage() {
           <p style={{ textAlign: 'center', color: '#991B1B', fontWeight: 600 }}>{error}</p>
         )}
 
-        {!loading && !error && visiblePhotos.length === 0 && (
+        {/* Category Hero Cards View (Default on All Moments) */}
+        {!loading && !error && showCategoryCards && (
+          <div className="category-cards-grid">
+            {categoryCards.map((card) => (
+              <div
+                key={card.id}
+                className="category-card"
+                onClick={() => {
+                  setActiveTab(card.id);
+                  setSelectedIndex(null);
+                }}
+              >
+                {card.coverSrc ? (
+                  <img
+                    src={card.coverSrc}
+                    alt={card.name}
+                    loading="lazy"
+                    className="category-card-img"
+                  />
+                ) : (
+                  <div
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <FolderOpen size={36} color="#D97706" />
+                  </div>
+                )}
+
+                <div className="category-card-scrim">
+                  <span className="category-card-count">{card.count} Photos</span>
+                  <h2 className="category-card-title">{card.name}</h2>
+                  <span className="category-card-cta">Open Ceremony →</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Back to All Toolbar when viewing a specific ceremony */}
+        {!loading && !error && !showCategoryCards && (
+          <div className="ceremony-toolbar">
+            <button onClick={goBackToAll} className="back-to-all-btn">
+              <ArrowLeft size={14} />
+              <span>Back to All Ceremonies</span>
+            </button>
+
+            <h2 className="active-ceremony-heading">{activeFolderName}</h2>
+          </div>
+        )}
+
+        {/* Photos Grid View */}
+        {!loading && !error && !showCategoryCards && visiblePhotos.length === 0 && (
           <div style={{ textAlign: 'center', padding: '40px', color: '#881313' }}>
             <FolderOpen size={32} color="#D97706" style={{ margin: '0 auto 8px' }} />
             <p>No photos in this folder yet</p>
           </div>
         )}
 
-        {!loading && !error && visiblePhotos.length > 0 && (
+        {!loading && !error && !showCategoryCards && visiblePhotos.length > 0 && (
           <div className="masonry-grid">
             {visiblePhotos.map((photo, index) => (
               <div
@@ -264,10 +378,6 @@ export default function WeddingGalleryPage() {
                     loading="lazy"
                     className="photo-img"
                   />
-
-                  {activeTab === 'ALL' && photo.folderName !== 'Highlights' && (
-                    <span className="ceremony-tag">{photo.folderName}</span>
-                  )}
 
                   <div className="photo-overlay">
                     <span className="photo-name">{photo.name}</span>
