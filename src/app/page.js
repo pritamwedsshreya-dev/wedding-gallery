@@ -18,7 +18,7 @@ const STUDIO_BRANDING = {
   studioName: 'CHITRA BITAN',
   tagline: 'Bengali Wedding Stories',
   // Paste a direct image URL for your logo, or leave empty "" for the Alta & Gold emblem
-  logoUrl: '',
+  logoUrl: '/logo.png',
   websiteUrl: 'https://debabratamanna.pixieset.com',
   instagramHandle: '@chitrabitan',
   defaultEventTitle: 'PRITAM AND SHREYA',
